@@ -1,0 +1,9 @@
+# Compiled executable
+src/simulator
+
+# Object files
+*.o
+*.out
+
+# System files
+.DS_Store
