@@ -1,20 +1,27 @@
 #include <iostream>
 #include "process.h"
+#include "fcfs.h"
+
 using namespace std;
 
 int main() {
-    Process p1;
 
-    p1.pid = 1;
-    p1.arrivalTime = 0;
-    p1.burstTime = 5;
-    p1.remainingTime = 5;
+    vector<Process> processes = {
+        {3, 4, 2, 2},
+        {1, 0, 5, 5},
+        {2, 2, 3, 3}
+    };
 
-    cout <<" Process ID = " << p1.pid <<endl;
-    cout <<" Arrival Time = " << p1.arrivalTime <<endl;
-    cout <<" Burst Time = " << p1.burstTime <<endl;
-    cout <<" Remaining Time = " << p1.remainingTime <<endl;
-    
+    runFCFS(processes);
+
+    for (const Process& p : processes) {
+
+        cout << "Process: P" << p.pid << endl;
+        cout << "Completion Time: " << p.completionTime << endl;
+        cout << "Turnaround Time: " << p.turnaroundTime << endl;
+        cout << "Waiting Time: " << p.waitingTime << endl;
+        cout << "-------------------" << endl;
+    }
+
     return 0;
-
 }

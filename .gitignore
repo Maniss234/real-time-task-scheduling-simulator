@@ -7,3 +7,5 @@ src/simulator
 
 # System files
 .DS_Store
+
+/simulator
